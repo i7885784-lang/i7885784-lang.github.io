@@ -1,66 +1,29 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-const seasonPicker = document.getElementById('season');
-if (seasonPicker || document.documentElement.hasAttribute('data-follow-season')) {
+if (document.documentElement.hasAttribute('data-follow-season')) {
   const seasonImages = {
     winter: ['truck-winter.webp', 'зимой'],
     spring: ['truck-spring.webp', 'весной'],
     summer: ['truck.webp', 'летом'],
     autumn: ['truck-autumn.webp', 'осенью']
   };
-  const heroImage = document.getElementById('season-image');
-  const themeColor = document.querySelector('meta[name="theme-color"]');
-  let currentSeason = 'summer';
-  let requestedSeason = 'summer';
+  const month = Number(new Intl.DateTimeFormat('en', {
+    month: 'numeric',
+    timeZone: 'Europe/Minsk'
+  }).format(new Date()));
+  const season = ['winter', 'winter', 'spring', 'spring', 'spring', 'summer',
+    'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter'][month - 1];
 
-  function calendarSeason() {
-    const month = Number(new Intl.DateTimeFormat('en', {
-      month: 'numeric',
-      timeZone: 'Europe/Minsk'
-    }).format(new Date()));
-    return ['winter', 'winter', 'spring', 'spring', 'spring', 'summer',
-      'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter'][month - 1];
-  }
+  document.documentElement.dataset.season = season;
+  document.querySelector('meta[name="theme-color"]').content =
+    getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
 
-  function applySeason(preference) {
-    const season = preference === 'auto' ? calendarSeason() : preference;
+  const image = document.getElementById('season-image');
+  if (image) {
     const [file, caption] = seasonImages[season];
-    requestedSeason = season;
-    document.documentElement.dataset.season = season;
-    themeColor.content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
-    if (!heroImage || currentSeason === season) return;
-
-    const candidate = new Image();
-    candidate.addEventListener('load', () => {
-      if (requestedSeason !== season || currentSeason === season) return;
-      heroImage.classList.remove('photo-enter');
-      heroImage.src = candidate.src;
-      heroImage.alt = 'Иллюстрация вакуумной машины у загородного дома ' + caption;
-      currentSeason = season;
-      requestAnimationFrame(() => {
-        if (requestedSeason === season) heroImage.classList.add('photo-enter');
-      });
-    });
-    candidate.src = 'assets/' + file;
+    image.alt = 'Иллюстрация вакуумной машины у загородного дома ' + caption;
+    if (season !== 'summer') image.src = 'assets/' + file;
   }
-
-  let savedSeason;
-  try {
-    savedSeason = localStorage.getItem('chistosliv-season');
-  } catch {
-    // The seasonal picker also works when browser storage is disabled.
-  }
-  const preference = Object.hasOwn(seasonImages, savedSeason) ? savedSeason : 'auto';
-  applySeason(preference);
-  if (seasonPicker) seasonPicker.value = preference;
-  seasonPicker?.addEventListener('change', () => {
-    applySeason(seasonPicker.value);
-    try {
-      localStorage.setItem('chistosliv-season', seasonPicker.value);
-    } catch {
-      // The selected theme remains active until the page closes.
-    }
-  });
 }
 
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
