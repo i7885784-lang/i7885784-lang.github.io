@@ -11,6 +11,13 @@ if (document.documentElement.hasAttribute('data-follow-season')) {
   document.documentElement.dataset.season = season;
   document.querySelector('meta[name="theme-color"]').content =
     getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+
+  const image = document.getElementById('season-image');
+  if (image && season !== 'summer') {
+    const base = 'assets/hero-' + season;
+    image.srcset = base + '-960.webp 960w, ' + base + '.webp 1536w';
+    image.src = base + '.webp';
+  }
 }
 
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
