@@ -2,10 +2,9 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 if (document.documentElement.hasAttribute('data-follow-season')) {
   const seasonImages = {
-    winter: ['truck-winter.webp', 'зимой'],
-    spring: ['truck-spring.webp', 'весной'],
-    summer: ['truck.webp', 'летом'],
-    autumn: ['truck-autumn.webp', 'осенью']
+    winter: 'truck-winter.webp',
+    spring: 'truck-spring.webp',
+    autumn: 'truck-autumn.webp'
   };
   const month = Number(new Intl.DateTimeFormat('en', {
     month: 'numeric',
@@ -19,11 +18,7 @@ if (document.documentElement.hasAttribute('data-follow-season')) {
     getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
 
   const image = document.getElementById('season-image');
-  if (image) {
-    const [file, caption] = seasonImages[season];
-    image.alt = 'Иллюстрация вакуумной машины у загородного дома ' + caption;
-    if (season !== 'summer') image.src = 'assets/' + file;
-  }
+  if (image && season !== 'summer') image.src = 'assets/' + seasonImages[season];
 }
 
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
