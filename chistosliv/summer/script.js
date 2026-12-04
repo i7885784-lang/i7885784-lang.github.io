@@ -1,25 +1,5 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-if (document.documentElement.hasAttribute('data-follow-season')) {
-  const month = Number(new Intl.DateTimeFormat('en', {
-    month: 'numeric',
-    timeZone: 'Europe/Minsk'
-  }).format(new Date()));
-  const season = ['winter', 'winter', 'spring', 'spring', 'spring', 'summer',
-    'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter'][month - 1];
-
-  document.documentElement.dataset.season = season;
-  document.querySelector('meta[name="theme-color"]').content =
-    getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
-
-  const image = document.getElementById('season-image');
-  if (image && season !== 'summer') {
-    const base = 'assets/hero-' + season;
-    image.srcset = base + '-960.webp 960w, ' + base + '.webp 1536w';
-    image.src = base + '.webp';
-  }
-}
-
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const revealObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -27,10 +7,9 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
       entry.target.classList.add('is-visible');
       revealObserver.unobserve(entry.target);
     }
-  }, { threshold: 0.09 });
+  }, { rootMargin: '0px 0px -28px' });
 
   for (const block of document.querySelectorAll('.reveal, [data-enter] .demo')) {
-    block.classList.add('will-reveal');
     revealObserver.observe(block);
   }
 }

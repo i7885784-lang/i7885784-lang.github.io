@@ -1,14 +1,26 @@
 <!doctype html>
-<html lang="ru" data-season="summer" data-follow-season>
+<html lang="ru" data-season="summer">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Какие данные нужны для расчёта цены откачки. Подготовьте заявку на выезд в Минске и Минском районе.">
-<meta name="theme-color" content="#091820">
+<meta name="theme-color" content="#08171a">
 <title>Стоимость — chistosliv.by</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=8a94fbc2c">
-<script src="script.js?v=8fca8c96f" defer></script>
+<script data-season-bootstrap>
+{
+  const month = Number(new Intl.DateTimeFormat('en', {
+    month: 'numeric', timeZone: 'Europe/Minsk'
+  }).format(new Date()));
+  const season = ['winter', 'winter', 'spring', 'spring', 'spring', 'summer',
+    'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter'][month - 1];
+  const colors = { winter: '#091622', spring: '#0b1916', summer: '#08171a', autumn: '#17191a' };
+  document.documentElement.dataset.season = season;
+  document.querySelector('meta[name="theme-color"]').content = colors[season];
+}
+</script>
+<link rel="stylesheet" href="style.css?v=f6f620aa9">
+<script src="script.js?v=3982f5071" defer></script>
 </head>
 <body>
 <a class="skip" href="#home">К содержанию</a>
