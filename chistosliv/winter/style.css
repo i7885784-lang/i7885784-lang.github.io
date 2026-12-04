@@ -401,7 +401,16 @@ nav a[aria-current="page"] { color: var(--accent); font-weight: 750; }
   nav { flex-wrap: wrap; overflow-x: visible; column-gap: .75rem; row-gap: .2rem; }
 }
 
-.preparation .checklist { margin: 0; padding: 1.15rem 1.4rem 1.15rem 2.35rem; border-radius: 16px; }
+.preparation .checklist { margin: 1rem 0 0; padding: 1.15rem 1.4rem 1.15rem 2.35rem; border-radius: 16px; }
+.preparation-photo {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  aspect-ratio: 3 / 2;
+}
+.preparation-photo img { height: 100%; object-fit: contain; }
+.preparation-photo img[hidden] { display: none; }
 
 @media (min-width: 1051px) {
   .hero-inner {

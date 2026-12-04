@@ -1,5 +1,11 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+const preparationPhoto = document.querySelector('[data-preparation-photo]');
+if (preparationPhoto) {
+  preparationPhoto.src = 'assets/preparation-' + document.documentElement.dataset.season + '.webp';
+  preparationPhoto.hidden = false;
+}
+
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const revealObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {
