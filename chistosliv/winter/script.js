@@ -1,11 +1,6 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 if (document.documentElement.hasAttribute('data-follow-season')) {
-  const seasonImages = {
-    winter: 'truck-winter.webp',
-    spring: 'truck-spring.webp',
-    autumn: 'truck-autumn.webp'
-  };
   const month = Number(new Intl.DateTimeFormat('en', {
     month: 'numeric',
     timeZone: 'Europe/Minsk'
@@ -18,7 +13,11 @@ if (document.documentElement.hasAttribute('data-follow-season')) {
     getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
 
   const image = document.getElementById('season-image');
-  if (image && season !== 'summer') image.src = 'assets/' + seasonImages[season];
+  if (image && season !== 'summer') {
+    const base = 'assets/hero-' + season;
+    image.srcset = base + '-960.webp 960w, ' + base + '.webp 1536w';
+    image.src = base + '.webp';
+  }
 }
 
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
