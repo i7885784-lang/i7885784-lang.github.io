@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru" data-season="summer">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Как проходит откачка, как подготовить подъезд и люк. Интерактивная схема работы вакуумной машины.">
+<meta name="theme-color" content="#08171a">
+<title>Как работаем — chistosliv.by</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#home">К содержанию</a>
+<header class="header">
+<div class="wrap bar">
+<a class="brand" href="index.html"><img width="532" height="112" src="assets/logo.png" alt="chistosliv.by"><span class="winter-cap" aria-hidden="true"></span></a>
+<nav aria-label="Главное меню">
+<a href="index.html">Главная</a><a href="services.html">Услуги</a><a href="process.html" aria-current="page">Как работаем</a><a href="price.html">Стоимость</a><a href="contacts.html">Контакты</a>
+</nav>
+<div class="header-actions">
+<a class="phone" href="tel:+375291953535">+375 29 195-35-35</a>
+</div>
+</div>
+</header>
+<main id="home" class="inner-page"><section class="section process" id="process" data-enter>
+<div class="wrap split">
+<div class="reveal">
+<p class="eyebrow">Как работаем</p><h1 class="sub-title">От заявки до вывоза</h1>
+<ol class="steps">
+<li><strong>Вы сообщаете, что нужно откачать</strong><p>Назовите населённый пункт, тип ёмкости, примерный объём и расстояние от стоянки до люка. Если объём неизвестен, подойдут размеры ёмкости или модель септика.</p></li>
+<li><strong>Согласуем цену и время</strong><p>Назовём стоимость до выезда. Если нужен срочный выезд, позвоните и скажите, переполнена ли ёмкость.</p></li>
+<li><strong>Подключаем шланг и откачиваем</strong><p>Ставим машину в доступном месте и прокладываем шланг к люку. Длина шланга — до 40 м, объём цистерны — до 15 м³.</p></li>
+<li><strong>Закрываем люк и вывозим отходы</strong><p>Отходы идут по шлангу прямо в цистерну. После откачки закрываем люк и вывозим содержимое. Для организаций оформляем договор и документы.</p></li>
+</ol>
+<p class="process-next"><a class="btn glass" href="price.html">Подготовить заявку</a></p>
+</div>
+<section class="demo glass" aria-labelledby="demo-title">
+<div class="demo-head"><div><h3 id="demo-title">Как проходит откачка</h3><p>Наглядная схема. Выберите тип ёмкости.</p></div></div>
+<div class="choices" role="group" aria-label="Тип ёмкости">
+<button type="button" data-kind="pit" aria-pressed="true">Выгребная яма</button><button type="button" data-kind="septic" aria-pressed="false">Септик</button><button type="button" data-kind="station" aria-pressed="false">Станция</button>
+</div>
+<div class="scene" data-kind="pit" data-phase="ready">
+<svg class="diagram" viewBox="0 0 620 300" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="diagram-sky" x1="0%" x2="0%" y2="100%"><stop stop-color="#153747"/><stop offset="1" stop-color="#071920"/></linearGradient>
+<linearGradient id="diagram-soil" x1="0%" x2="0%" y2="100%"><stop stop-color="#203642"/><stop offset="1" stop-color="#0c1b24"/></linearGradient>
+<linearGradient id="diagram-water" x1="0%" x2="0%" y2="100%"><stop stop-color="#b4fbff"/><stop offset=".23" stop-color="#3bc0d6"/><stop offset="1" stop-color="#206a87"/></linearGradient>
+<linearGradient id="diagram-metal" x1="0%" x2="0%" y2="100%"><stop stop-color="#55879a"/><stop offset=".45" stop-color="#23485b"/><stop offset="1" stop-color="#142b39"/></linearGradient>
+<pattern id="diagram-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#79cce8" stroke-opacity=".12"/></pattern>
+<clipPath id="truck-clip"><rect x="346" y="64" width="143" height="49" rx="23"/></clipPath>
+<clipPath id="pit-clip"><path d="M97 174H300V246Q300 257 288 257H109Q97 257 97 246Z"/></clipPath>
+<clipPath id="septic-clip"><rect x="84" y="183" width="235" height="75" rx="32"/></clipPath>
+<clipPath id="station-clip"><rect x="121" y="164" width="169" height="105" rx="17"/></clipPath>
+</defs>
+<path d="M0 0H620V300H0Z" fill="url(#diagram-sky)"/><path d="M0 147H620V300H0Z" fill="url(#diagram-soil)"/>
+<path d="M0 0H620V300H0Z" fill="url(#diagram-grid)"/><path d="M0 147H620" stroke="#648a96" stroke-width="2"/>
+<path d="M19 147V94L65 59L112 94V147Z" fill="#17303d" stroke="#76a1ad" stroke-width="2"/>
+<path d="M11 100L65 58L119 100" fill="none" stroke="#97c4ce" stroke-width="3"/>
+<path d="M34 104H51V121H34ZM69 104H89V145H69Z" fill="#244a57" stroke="#618896"/>
+<path d="M97 171H300V247Q300 259 288 259H109Q97 259 97 247Z" class="tank-view pit chamber"/>
+<rect x="84" y="183" width="235" height="75" rx="32" class="tank-view septic chamber"/>
+<rect x="121" y="164" width="169" height="105" rx="17" class="tank-view station chamber"/>
+<g clip-path="url(#pit-clip)"><rect x="84" y="194" width="235" height="84" class="tank-view pit source-water" fill="url(#diagram-water)"/></g>
+<g clip-path="url(#septic-clip)"><rect x="84" y="194" width="235" height="84" class="tank-view septic source-water" fill="url(#diagram-water)"/></g>
+<g clip-path="url(#station-clip)"><rect x="84" y="194" width="235" height="84" class="tank-view station source-water" fill="url(#diagram-water)"/></g>
+<path d="M208 185V233" class="tank-view septic divider"/><path d="M172 166V242M230 166V242" class="tank-view station divider"/>
+<path d="M154 147V168M188 147V168M145 147H198" fill="none" stroke="#b1d2d7" stroke-width="4" stroke-linecap="round"/>
+<path d="M333 119H564V129H333Z" fill="#475e6e"/>
+<path d="M496 67H526Q538 67 542 76L555 96L564 101V120H496Z" fill="#33778c" stroke="#b4e0e7" stroke-width="2"/>
+<path d="M506 75H526Q531 75 534 81L542 94H506Z" fill="#b1dde7"/>
+<circle cx="382" cy="132" r="14" class="wheel"/><circle cx="533" cy="132" r="14" class="wheel"/>
+<circle cx="382" cy="132" r="5" class="hub"/><circle cx="533" cy="132" r="5" class="hub"/>
+<rect x="344" y="62" width="147" height="53" rx="25" fill="url(#diagram-metal)" stroke="#b6eafa" stroke-width="2"/>
+<g clip-path="url(#truck-clip)"><rect x="346" y="66" width="143" height="46" class="truck-water" fill="url(#diagram-water)"/></g>
+<path d="M369 70H467" stroke="#dbf9ff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+<path d="M171 246V129Q171 105 196 105H340" class="hose-base"/><path d="M171 246V129Q171 105 196 105H340" class="hose-rim"/><path d="M171 246V129Q171 105 196 105H340" class="hose-flow" pathLength="100"/>
+<text x="416" y="49" class="diagram-label" text-anchor="middle">ЦИСТЕРНА</text>
+<text x="204" y="289" class="diagram-label" text-anchor="middle">ЁМКОСТЬ</text>
+</svg>
+</div>
+<div class="demo-key" aria-hidden="true"><span>Ёмкость</span><span>Поток в шланге</span><span>Цистерна</span></div>
+<div class="demo-status">
+<div class="meter"><strong id="demo-value">0%</strong><progress id="demo-progress" max="100" value="0" aria-label="Ход демонстрации"></progress></div>
+<p id="demo-description" aria-live="polite">Шланг опускают через люк в выгребную яму.</p>
+</div>
+<div class="demo-actions"><button class="btn primary" id="pump" type="button">Запустить схему</button></div>
+</section>
+</div>
+</section>
+
+<section class="section wrap preparation">
+<div class="split">
+<figure class="detail-photo reveal"><img src="assets/septic.webp" width="900" height="600" loading="lazy" alt="Иллюстрация шланга рядом с крышкой септика"></figure>
+<div class="reveal"><p class="eyebrow">Перед приездом</p><h2>Подготовьте подъезд и доступ к люку</h2>
+<ul class="checklist">
+<li>Покажите, где находится люк, и освободите проход к нему.</li>
+<li>Прикиньте расстояние от люка до места, где сможет встать машина.</li>
+<li>Предупредите об узких воротах, закрытом шлагбауме или сложном проезде.</li>
+<li>Сообщите модель станции или септика, если она известна.</li>
+</ul>
+</div></div>
+</section>
+
+</main>
+<footer id="contacts"><div class="wrap footer">
+<div><a class="brand" href="index.html"><img width="532" height="112" src="assets/logo.png" alt="chistosliv.by"></a><p>ИП Петкевич Наталья Николаевна<br>Минск и Минский район</p></div>
+<div><h2>Связаться</h2><div class="actions"><a class="btn primary" href="tel:+375291953535">+375 29 195-35-35</a><a class="btn glass" href="https://wa.me/375291953535">WhatsApp</a></div><p>Время выезда уточняется по телефону.</p></div>
+</div></footer>
+<div class="mobile-actions glass" aria-label="Быстрая связь"><a class="btn primary" href="tel:+375291953535">Позвонить</a><a class="btn glass" href="https://wa.me/375291953535">WhatsApp</a></div>
+</body>
+</html>

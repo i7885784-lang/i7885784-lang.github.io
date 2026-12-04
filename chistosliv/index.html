@@ -14,8 +14,10 @@
 <a class="skip" href="#home">К содержанию</a>
 <header class="header">
 <div class="wrap bar">
-<a class="brand" href="#home"><img width="532" height="112" src="assets/logo.png" alt="chistosliv.by"><span class="winter-cap" aria-hidden="true"></span></a>
-<nav aria-label="Главное меню"><a href="#services">Услуги</a><a href="#process">Как работаем</a><a href="#price">Стоимость</a><a href="#contacts">Контакты</a></nav>
+<a class="brand" href="index.html"><img width="532" height="112" src="assets/logo.png" alt="chistosliv.by"><span class="winter-cap" aria-hidden="true"></span></a>
+<nav aria-label="Главное меню">
+<a href="index.html" aria-current="page">Главная</a><a href="services.html">Услуги</a><a href="process.html">Как работаем</a><a href="price.html">Стоимость</a><a href="contacts.html">Контакты</a>
+</nav>
 <div class="header-actions">
 <label class="season-picker glass"><span class="visually-hidden">Сезонное оформление</span><select id="season">
 <option value="auto">По сезону</option><option value="winter">Зима</option><option value="spring">Весна</option><option value="summer">Лето</option><option value="autumn">Осень</option>
@@ -31,7 +33,7 @@
 <p class="eyebrow"><span class="dot"></span> Минск и Минский район</p>
 <h1>Откачка<br><span>канализации</span></h1>
 <p class="lead">Откачиваем выгребные ямы, септики и автономные станции. Вывозим жидкие бытовые отходы для частных клиентов и бизнеса.</p>
-<div class="actions"><a class="btn primary" href="tel:+375291953535">Позвонить</a><a class="btn glass" href="#price">Узнать стоимость</a></div>
+<div class="actions"><a class="btn primary" href="tel:+375291953535">Позвонить</a><a class="btn glass" href="price.html">Узнать стоимость</a></div>
 <p class="hero-note">Согласуем цену до выезда. Срочный выезд — по звонку.</p>
 </div>
 <figure class="hero-photo">
@@ -54,18 +56,20 @@
 <article class="glass reveal"><h3>Вывоз ЖБО для бизнеса</h3><p>Работаем с кафе, магазинами, автомойками и АЗС. Юридическим лицам предоставляем договор и документы на вывоз.</p></article>
 <article class="glass reveal"><h3>Обслуживание по графику</h3><p>Согласуем регулярные выезды с учётом того, как быстро наполняется ёмкость. Уточнить график можно по телефону.</p></article>
 </div>
+<p class="process-next"><a class="btn glass" href="services.html">Подробнее об услугах</a></p>
 </section>
 
-<section class="section process" id="process">
+<section class="section process" id="process" data-enter>
 <div class="wrap split">
 <div class="reveal">
 <p class="eyebrow">Как работаем</p><h2>От заявки до вывоза</h2>
 <ol class="steps">
-<li><strong>Уточняем задачу</strong><p>Спросим населённый пункт, тип ёмкости, примерный объём и расстояние от места парковки до люка.</p></li>
-<li><strong>Согласуем стоимость и время</strong><p>Назовём цену до выезда. Если яма переполнена, скажите об этом сразу, чтобы уточнить ближайшее время.</p></li>
-<li><strong>Подключаем шланг и откачиваем</strong><p>Машина остаётся в доступном месте. Содержимое ёмкости перекачиваем в цистерну и вывозим.</p></li>
-<li><strong>При необходимости согласуем график</strong><p>Для регулярного обслуживания можно заранее договориться о следующих выездах.</p></li>
+<li><strong>Вы сообщаете, что нужно откачать</strong><p>Назовите населённый пункт, тип ёмкости, примерный объём и расстояние от стоянки до люка. Если объём неизвестен, подойдут размеры ёмкости или модель септика.</p></li>
+<li><strong>Согласуем цену и время</strong><p>Назовём стоимость до выезда. Если нужен срочный выезд, позвоните и скажите, переполнена ли ёмкость.</p></li>
+<li><strong>Подключаем шланг и откачиваем</strong><p>Ставим машину в доступном месте и прокладываем шланг к люку. Длина шланга — до 40 м, объём цистерны — до 15 м³.</p></li>
+<li><strong>Закрываем люк и вывозим отходы</strong><p>Отходы идут по шлангу прямо в цистерну. После откачки закрываем люк и вывозим содержимое. Для организаций оформляем договор и документы.</p></li>
 </ol>
+<p class="process-next"><a class="btn glass" href="price.html">Подготовить заявку</a></p>
 </div>
 <section class="demo glass" aria-labelledby="demo-title">
 <div class="demo-head"><div><h3 id="demo-title">Как проходит откачка</h3><p>Наглядная схема. Выберите тип ёмкости.</p></div></div>
@@ -111,6 +115,7 @@
 <text x="204" y="289" class="diagram-label" text-anchor="middle">ЁМКОСТЬ</text>
 </svg>
 </div>
+<div class="demo-key" aria-hidden="true"><span>Ёмкость</span><span>Поток в шланге</span><span>Цистерна</span></div>
 <div class="demo-status">
 <div class="meter"><strong id="demo-value">0%</strong><progress id="demo-progress" max="100" value="0" aria-label="Ход демонстрации"></progress></div>
 <p id="demo-description" aria-live="polite">Шланг опускают через люк в выгребную яму.</p>
@@ -136,11 +141,19 @@
 <section class="section price" id="price">
 <div class="wrap split">
 <div class="reveal"><p class="eyebrow">Стоимость</p><h2>Узнайте цену до выезда</h2><p class="lead">Для расчёта понадобятся населённый пункт, тип ёмкости и примерный объём. Условия подъезда помогут заранее согласовать, где поставить машину.</p>
+<div class="price-guide"><h3>Что влияет на стоимость</h3><ul class="checklist"><li>Населённый пункт и маршрут выезда.</li><li>Объём отходов и число рейсов.</li><li>Тип ёмкости и возможность подвести шланг.</li></ul><p>Можно оплатить наличными или на карту. Для организаций предусмотрены договор и документы на вывоз.</p></div>
 <div class="price-note glass"><strong>Объём неизвестен?</strong><p>Оставьте поле пустым. Для предварительного расчёта пригодятся размеры ёмкости или модель септика.</p></div>
 </div>
 <form id="quote" class="quote glass" action="https://wa.me/375291953535" method="get">
 <label for="place">Населённый пункт</label><input id="place" maxlength="100" placeholder="Например, Минск" required>
-<label for="service">Что нужно откачать</label><select id="service"><option>Выгребная яма</option><option>Септик</option><option>Автономная станция</option><option>Дачный туалет</option><option>Жидкие бытовые отходы</option></select>
+<fieldset class="service-options"><legend>Что нужно откачать</legend><div class="service-choices">
+<label><input type="radio" name="service" value="Выгребная яма" checked><span>Выгребная яма</span></label>
+<label><input type="radio" name="service" value="Септик"><span>Септик</span></label>
+<label><input type="radio" name="service" value="Автономная станция"><span>Автономная станция</span></label>
+<label><input type="radio" name="service" value="Дачный туалет / бытовка"><span>Дачный туалет / бытовка</span></label>
+<label><input type="radio" name="service" value="Вывоз ЖБО для бизнеса"><span>Вывоз ЖБО для бизнеса</span></label>
+<label><input type="radio" name="service" value="Пока не знаю"><span>Пока не знаю</span></label>
+</div></fieldset>
 <div class="fields"><div><label for="volume">Примерный объём</label><input id="volume" maxlength="60" placeholder="Например, 4 м³"></div>
 <div><label for="access">Подъезд и расстояние</label><input id="access" maxlength="150" placeholder="До люка 20 м"></div></div>
 <button type="submit" class="btn primary">Открыть заявку в WhatsApp</button>
@@ -157,12 +170,15 @@
 <details><summary>Можно ли заказать срочный выезд?</summary><p>Да. Позвоните и уточните ближайшее доступное время. Если ёмкость переполнена, сообщите об этом при звонке.</p></details>
 <details><summary>Что делать, если машина не подъедет к люку?</summary><p>Шланг может достигать 40 м. Сообщите расстояние от места стоянки до люка и предупредите о препятствиях по пути.</p></details>
 <details><summary>Сколько можно вывезти за один рейс?</summary><p>Объём цистерны — до 15 м³. Если объём больше, заранее обсудите количество рейсов.</p></details>
+<details><summary>Можно ли заказать откачку зимой?</summary><p>Да, выезжаем круглый год. Зимой освободите подъезд и доступ к люку от снега и льда.</p></details>
+<details><summary>Что подготовить к приезду машины?</summary><p>Освободите проезд и доступ к люку. Покажите, где находится ёмкость, и предупредите об узких воротах или шлагбауме. Крышку откроет и закроет исполнитель.</p></details>
+<details><summary>Как часто нужна откачка?</summary><p>Выгребную яму откачивают по мере наполнения. Для септика или станции ориентируйтесь на регламент производителя и условия эксплуатации. Можно согласовать регулярные выезды.</p></details>
 <details><summary>Работаете ли вы с организациями?</summary><p>Да. Для юридических лиц предусмотрены договор и документы на вывоз. Можно согласовать регулярное обслуживание.</p></details>
 </div>
 </div></section>
 </main>
 <footer id="contacts"><div class="wrap footer">
-<div><a class="brand" href="#home"><img width="532" height="112" src="assets/logo.png" alt="chistosliv.by"></a><p>ИП Петкевич Наталья Николаевна<br>Минск и Минский район</p></div>
+<div><a class="brand" href="index.html"><img width="532" height="112" src="assets/logo.png" alt="chistosliv.by"></a><p>ИП Петкевич Наталья Николаевна<br>Минск и Минский район</p></div>
 <div><h2>Связаться</h2><div class="actions"><a class="btn primary" href="tel:+375291953535">+375 29 195-35-35</a><a class="btn glass" href="https://wa.me/375291953535">WhatsApp</a></div><p>Время выезда уточняется по телефону.</p></div>
 </div></footer>
 <div class="mobile-actions glass" aria-label="Быстрая связь"><a class="btn primary" href="tel:+375291953535">Позвонить</a><a class="btn glass" href="https://wa.me/375291953535">WhatsApp</a></div>

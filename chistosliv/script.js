@@ -71,94 +71,98 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
     }
   }, { threshold: 0.09 });
 
-  for (const block of document.querySelectorAll('.reveal')) {
+  for (const block of document.querySelectorAll('.reveal, [data-enter] .demo')) {
     block.classList.add('will-reveal');
     revealObserver.observe(block);
   }
 }
 
-const tankDescriptions = {
-  pit: 'Шланг опускают через люк в выгребную яму.',
-  septic: 'Откачивают жидкую часть и ил из камер септика.',
-  station: 'Избыточный ил откачивают с учётом регламента станции.'
-};
-const scene = document.querySelector('.scene');
-const description = document.getElementById('demo-description');
-const meter = document.getElementById('demo-progress');
-const percentage = document.getElementById('demo-value');
-const choices = document.querySelectorAll('[data-kind][aria-pressed]');
-const pump = document.getElementById('pump');
-const duration = 4600;
-let progress = 0;
-let frame = 0;
+if (document.querySelector('.scene')) {
+  const tankDescriptions = {
+    pit: 'Шланг опускают через люк в выгребную яму.',
+    septic: 'Откачивают жидкую часть и ил из камер септика.',
+    station: 'Избыточный ил откачивают с учётом регламента станции.'
+  };
+  const scene = document.querySelector('.scene');
+  const description = document.getElementById('demo-description');
+  const meter = document.getElementById('demo-progress');
+  const percentage = document.getElementById('demo-value');
+  const choices = document.querySelectorAll('[data-kind][aria-pressed]');
+  const pump = document.getElementById('pump');
+  const duration = 4600;
+  let progress = 0;
+  let frame = 0;
 
-function drawProgress(value) {
-  progress = value;
-  scene.style.setProperty('--progress', String(value));
-  const percent = Math.round(value * 100);
-  meter.value = percent;
-  percentage.textContent = percent + '%';
-}
-
-function setPhase(phase, buttonText, message) {
-  scene.dataset.phase = phase;
-  pump.textContent = buttonText;
-  description.textContent = message;
-}
-
-function finishPumping() {
-  cancelAnimationFrame(frame);
-  drawProgress(1);
-  setPhase('done', 'Повторить схему', 'Уровень в ёмкости снизился. Откачанное содержимое находится в цистерне.');
-}
-
-function startPumping() {
-  if (reducedMotion.matches) {
-    finishPumping();
-    return;
+  function drawProgress(value) {
+    progress = value;
+    scene.style.setProperty('--progress', String(value));
+    const percent = Math.round(value * 100);
+    if (meter.value !== percent) {
+      meter.value = percent;
+      percentage.textContent = percent + '%';
+    }
   }
-  const offset = performance.now() - progress * duration;
-  setPhase('running', 'Пауза', 'Содержимое движется по шлангу из ёмкости в цистерну.');
 
-  function tick(now) {
-    const value = Math.max(0, Math.min(1, (now - offset) / duration));
-    if (value === 1) {
+  function setPhase(phase, buttonText, message) {
+    scene.dataset.phase = phase;
+    pump.textContent = buttonText;
+    description.textContent = message;
+  }
+
+  function finishPumping() {
+    cancelAnimationFrame(frame);
+    drawProgress(1);
+    setPhase('done', 'Повторить схему', 'Уровень в ёмкости снизился. Откачанное содержимое находится в цистерне.');
+  }
+
+  function startPumping() {
+    if (reducedMotion.matches) {
       finishPumping();
       return;
     }
-    drawProgress(value);
+    const offset = performance.now() - progress * duration;
+    setPhase('running', 'Пауза', 'Содержимое движется по шлангу из ёмкости в цистерну.');
+
+    function tick(now) {
+      const value = Math.max(0, Math.min(1, (now - offset) / duration));
+      if (value === 1) {
+        finishPumping();
+        return;
+      }
+      if (value - progress >= 33 / duration) drawProgress(value);
+      frame = requestAnimationFrame(tick);
+    }
+
     frame = requestAnimationFrame(tick);
   }
 
-  frame = requestAnimationFrame(tick);
-}
+  for (const button of choices) {
+    button.addEventListener('click', () => {
+      for (const choice of choices) {
+        choice.setAttribute('aria-pressed', String(choice === button));
+      }
+      cancelAnimationFrame(frame);
+      scene.dataset.kind = button.dataset.kind;
+      drawProgress(0);
+      setPhase('ready', 'Запустить схему', tankDescriptions[button.dataset.kind]);
+    });
+  }
 
-for (const button of choices) {
-  button.addEventListener('click', () => {
-    for (const choice of choices) {
-      choice.setAttribute('aria-pressed', String(choice === button));
+  pump.addEventListener('click', () => {
+    if (scene.dataset.phase === 'running') {
+      cancelAnimationFrame(frame);
+      setPhase('paused', 'Продолжить', 'Схема приостановлена.');
+      return;
     }
-    cancelAnimationFrame(frame);
-    scene.dataset.kind = button.dataset.kind;
-    drawProgress(0);
-    setPhase('ready', 'Запустить схему', tankDescriptions[button.dataset.kind]);
+    if (scene.dataset.phase === 'done') drawProgress(0);
+    startPumping();
+  });
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches && scene.dataset.phase === 'running') finishPumping();
   });
 }
 
-pump.addEventListener('click', () => {
-  if (scene.dataset.phase === 'running') {
-    cancelAnimationFrame(frame);
-    setPhase('paused', 'Продолжить', 'Схема приостановлена.');
-    return;
-  }
-  if (scene.dataset.phase === 'done') drawProgress(0);
-  startPumping();
-});
-reducedMotion.addEventListener('change', () => {
-  if (reducedMotion.matches && scene.dataset.phase === 'running') finishPumping();
-});
-
-document.getElementById('quote').addEventListener('submit', event => {
+document.getElementById('quote')?.addEventListener('submit', event => {
   event.preventDefault();
   const value = id => document.getElementById(id).value.trim();
   const place = document.getElementById('place');
@@ -170,7 +174,7 @@ document.getElementById('quote').addEventListener('submit', event => {
   const message = [
     'Здравствуйте! Хотелось бы узнать стоимость откачки.',
     'Населённый пункт: ' + value('place'),
-    'Что откачать: ' + value('service'),
+    'Что откачать: ' + new FormData(event.currentTarget).get('service'),
     value('volume') && 'Объём: ' + value('volume'),
     value('access') && 'Подъезд: ' + value('access')
   ].filter(Boolean).join('\n');
