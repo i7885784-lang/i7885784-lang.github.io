@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Откачка выгребных ям, септиков и дачных туалетов. Вывоз ЖБО в Минске и Минском районе. Узнайте стоимость до выезда.">
+<meta name="theme-color" content="#103831">
+<title>Откачка канализации в Минске и Минском районе — Чистослив</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<header class="header"><div class="wrap bar">
+<a class="brand" href="#home"><span aria-hidden="true">Ч</span> Чистослив<span class="domain">.by</span></a>
+<nav aria-label="Главное меню"><a href="#services">Услуги</a><a href="#process">Как работаем</a><a href="#price">Стоимость</a><a href="#contacts">Контакты</a></nav>
+<a class="phone" href="tel:+375291953535">+375 29 195-35-35</a>
+</div></header>
+<main id="home">
+<section class="hero"><div class="wrap hero-grid">
+<div><p class="eyebrow">Минск и Минский район</p>
+<h1>Откачка<br>канализации</h1>
+<p class="lead">Откачиваем выгребные ямы, септики и автономные станции. Вывозим жидкие бытовые отходы для частных клиентов и бизнеса.</p>
+<div class="actions"><a class="btn primary" href="tel:+375291953535">Позвонить</a><a class="btn outline" href="#price">Узнать стоимость</a></div>
+<div class="facts"><span>Цена до выезда</span><span>Срочный выезд</span><span>Круглый год</span></div>
+</div>
+<figure class="hero-photo"><img src="assets/truck.webp" width="1200" height="800" fetchpriority="high" alt="Иллюстрация ассенизаторской машины у загородного дома"></figure>
+</div></section>
+
+<section class="section wrap" id="services">
+<p class="eyebrow">Услуги</p><h2>Что откачиваем и вывозим</h2>
+<div class="cards">
+<article><h3>Выгребные ямы</h3><p>Откачиваем содержимое ям и накопительных ёмкостей частных домов и дач.</p></article>
+<article><h3>Септики</h3><p>Удаляем жидкие отходы и ил из камер с учётом конструкции септика.</p></article>
+<article><h3>Автономные станции</h3><p>Откачиваем избыточный ил с учётом регламента обслуживания станции.</p></article>
+<article><h3>Дачные туалеты</h3><p>Откачиваем ямы под уличными туалетами и строительными бытовками.</p></article>
+<article><h3>Вывоз ЖБО для бизнеса</h3><p>Работаем по договору и предоставляем документы юридическим лицам.</p></article>
+<article><h3>Обслуживание по графику</h3><p>Согласуем регулярные выезды с учётом того, как быстро наполняется ёмкость.</p></article>
+</div></section>
+
+<section class="process section" id="process"><div class="wrap split">
+<div><p class="eyebrow">Как работаем</p><h2>От заявки до вывоза</h2>
+<ol class="steps"><li><strong>Уточняем задачу</strong><p>Спросим адрес, тип ёмкости, примерный объём и расстояние от машины до люка.</p></li><li><strong>Согласуем цену и время</strong><p>Назовём стоимость до выезда. Если нужен срочный выезд, сообщите об этом при обращении.</p></li><li><strong>Откачиваем и вывозим</strong><p>Подводим шланг к ёмкости, откачиваем содержимое в цистерну и увозим.</p></li></ol></div>
+<div class="demo"><h3>Схема откачки</h3>
+<div class="choices" role="group" aria-label="Тип ёмкости">
+<button type="button" data-kind="pit" aria-pressed="true">Яма</button><button type="button" data-kind="septic" aria-pressed="false">Септик</button><button type="button" data-kind="station" aria-pressed="false">Станция</button>
+</div>
+<div class="diagram" data-kind="pit" aria-hidden="true"><div class="ground"></div><div class="hose"></div><div class="tank"><div class="liquid"></div><div class="partition one"></div><div class="partition two"></div></div></div>
+<p id="demo-description" aria-live="polite">Шланг опускают в выгребную яму через люк.</p>
+<button class="btn primary" id="pump" type="button">Показать откачку</button>
+</div></div></section>
+
+<section class="wrap section" id="price"><div class="split">
+<div><p class="eyebrow">Стоимость</p><h2>Узнайте цену до выезда</h2><p>Цена зависит от адреса, объёма и подъезда к ёмкости. Заполните короткую заявку или сообщите эти данные по телефону.</p>
+<img class="detail" src="assets/septic.webp" width="900" height="600" loading="lazy" alt="Иллюстрация шланга для откачки рядом с крышкой септика"></div>
+<form id="quote" class="quote" action="https://wa.me/375291953535" method="get">
+<label for="place">Населённый пункт</label><input id="place" maxlength="100" placeholder="Например, Минск" required>
+<label for="service">Что нужно откачать</label><select id="service"><option>Выгребная яма</option><option>Септик</option><option>Автономная станция</option><option>Дачный туалет</option><option>Жидкие бытовые отходы</option></select>
+<label for="volume">Примерный объём</label><input id="volume" maxlength="60" placeholder="Например, 4 м³">
+<label for="access">Подъезд и расстояние до люка</label><input id="access" maxlength="150" placeholder="Например, подъезд есть, до люка 20 м">
+<button type="submit" class="btn primary">Открыть заявку в WhatsApp</button>
+<small>Проверьте текст и отправьте сообщение в WhatsApp.</small>
+</form></div></section>
+
+<section class="section faq"><div class="wrap split"><div><p class="eyebrow">Вопросы</p><h2>Перед выездом</h2></div><div>
+<details><summary>Нужно ли обеспечить подъезд к самому люку?</summary><p>Укажите расстояние от места парковки машины до люка. На сайте заявлена длина шланга до 40 м. Возможность работы по конкретному адресу уточняют перед выездом.</p></details>
+<details><summary>Что подготовить к приезду машины?</summary><p>Освободите доступ к люку и место для парковки. Если есть узкие ворота или другие препятствия, сообщите о них при звонке.</p></details>
+<details><summary>Можно ли заказать откачку для организации?</summary><p>Да. Для юридических лиц предусмотрены договор и документы. Можно согласовать регулярный вывоз ЖБО.</p></details>
+</div></div></section>
+</main>
+<footer id="contacts"><div class="wrap bar footer"><div><h2>Чистослив</h2><p>ИП Петкевич Наталья Николаевна<br>Минск и Минский район</p></div><div class="actions"><a class="btn primary" href="tel:+375291953535">+375 29 195-35-35</a><a class="btn outline" href="https://wa.me/375291953535">WhatsApp</a></div></div></footer>
+<div class="mobile-actions" aria-label="Быстрая связь"><a class="btn primary" href="tel:+375291953535">Позвонить</a><a class="btn outline" href="https://wa.me/375291953535">WhatsApp</a></div>
+</body></html>
