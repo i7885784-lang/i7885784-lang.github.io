@@ -1,7 +1,7 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const seasonPicker = document.getElementById('season');
-if (seasonPicker) {
+if (seasonPicker || document.documentElement.hasAttribute('data-follow-season')) {
   const seasonImages = {
     winter: ['truck-winter.webp', 'зимой'],
     spring: ['truck-spring.webp', 'весной'],
@@ -28,7 +28,7 @@ if (seasonPicker) {
     requestedSeason = season;
     document.documentElement.dataset.season = season;
     themeColor.content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
-    if (currentSeason === season) return;
+    if (!heroImage || currentSeason === season) return;
 
     const candidate = new Image();
     candidate.addEventListener('load', () => {
@@ -50,9 +50,10 @@ if (seasonPicker) {
   } catch {
     // The seasonal picker also works when browser storage is disabled.
   }
-  seasonPicker.value = Object.hasOwn(seasonImages, savedSeason) ? savedSeason : 'auto';
-  applySeason(seasonPicker.value);
-  seasonPicker.addEventListener('change', () => {
+  const preference = Object.hasOwn(seasonImages, savedSeason) ? savedSeason : 'auto';
+  applySeason(preference);
+  if (seasonPicker) seasonPicker.value = preference;
+  seasonPicker?.addEventListener('change', () => {
     applySeason(seasonPicker.value);
     try {
       localStorage.setItem('chistosliv-season', seasonPicker.value);
